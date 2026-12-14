@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+<title>YksPusula | 2026 YKS Puan, Sıralama Hesaplama ve Üniversite Rehberi</title>
+<meta name="description" content="YksPusula ile 2026 TYT, AYT ve YDT puan ve başarı sıralamanı saniyeler içinde hesapla. Türkiye'deki 208 üniversitenin taban puanları, başarı sıralamaları ve ortalama netlerini incele." />
+<meta name="keywords" content="ykspusula, yks sıralama hesaplama, tyt puan hesaplama, ayt sıralama, 2026 yks tercih robotu, üniversite taban puanları, yök atlas netleri" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://ykspusula.vercel.app/" />
+<meta name="theme-color" content="#1e3a8a" />
+<meta property="og:title" content="YksPusula — 2026 YKS Puan, Sıralama ve Üniversite Tercih Rehberi" />
+<meta property="og:description" content="TYT-AYT netlerini gir, 2024-2025-2026 tahmini sıralamanı ve 208 üniversitenin taban puanlarını anında karşılaştır." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://ykspusula.vercel.app/" />
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4025339495685363" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"YksPusula","url":"https://ykspusula.vercel.app/","inLanguage":"tr-TR"},
+{"@type":"SoftwareApplication","name":"YksPusula","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://ykspusula.vercel.app/","description":"2026 YKS puan ve sıralama hesaplama motoru ile 208 üniversite taban puan rehberi.","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}}]}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'sans-serif']
+      }
+    }
+  }
+};
+</script>
+<style>
+html, body {
+  background-color: #f1f5f9 !important;
+  color: #0f172a;
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+.corp-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+.main-tab.active {
+  background-color: #1e3a8a;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+.field-chip.active, .dir-filter.active {
+  background-color: #eff6ff;
+  border-color: #1d4ed8;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+input[type="number"] {
+  font-size: 16px !important;
+  -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1e3a8a;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  margin-top: -6px;
+}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- Kurumsal Üst Başlık ve Sekmeler -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+  <div class="max-w-3xl mx-auto px-3 sm:px-4 py-3 space-y-3">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-blue-900 text-white flex items-center justify-center font-extrabold text-xs tracking-tight shrink-0">
+          YP
+        </div>
+        <div>
+          <div class="font-extrabold text-sm sm:text-base text-slate-900 leading-tight tracking-tight">YksPusula</div>
+          <div class="text-[11px] text-slate-500 font-medium">2026 YKS Sıralama Hesaplama &amp; Üniversite Rehberi</div>
+        </div>
+      </div>
+
+      <div id="headerActions" class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="demoBtn" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-900 font-semibold text-xs transition-colors">
+          Örnek Veri
+        </button>
+        <button type="button" id="clearBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors">
+          Sıfırla
+        </button>
+      </div>
+    </div>
+
+    <!-- 2 Sayfalık Kurumsal Sekme Barı -->
+    <nav class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200" aria-label="Ana Bölümler">
+      <button type="button" data-tab="calc" class="main-tab active py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition-all">
+        1. Puan &amp; Sıralama Hesaplama
+      </button>
+      <button type="button" data-tab="unis" class="main-tab py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 transition-all">
+        2. Üniversite &amp; Bölüm Rehberi
+      </button>
+    </nav>
+
+    <!-- Anlık Özet Şeridi (1. Sayfada Görünür) -->
+    <div id="liveScoreRibbon" class="grid grid-cols-3 bg-slate-900 text-white rounded-xl overflow-hidden divide-x divide-slate-700">
+      <div class="px-3 py-2">
+        <div class="text-[10px] font-medium uppercase tracking-wider text-slate-400">2026 Tahmini Sıra</div>
+        <div id="topRank2026" class="font-bold text-base sm:text-lg text-amber-400 tabular-nums mt-0.5">-</div>
+      </div>
+      <div class="px-3 py-2 text-center">
+        <div class="text-[10px] font-medium uppercase tracking-wider text-slate-400">Yerleştirme Puanı</div>
+        <div id="topYerPuan" class="font-bold text-base sm:text-lg text-white tabular-nums mt-0.5">100.00</div>
+      </div>
+      <div class="px-3 py-2 text-right">
+        <div class="text-[10px] font-medium uppercase tracking-wider text-slate-400">Toplam Net</div>
+        <div id="topTotalNet" class="font-bold text-base sm:text-lg text-sky-300 tabular-nums mt-0.5">0.00</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 max-w-3xl w-full mx-auto px-3 sm:px-4 py-5">
+
+  <!-- ==================== 1. SAYFA: SIRALAMA HESAPLAMA ==================== -->
+  <div id="pageCalc" class="space-y-4">
+
+    <!-- 2. Sayfadan Seçilen Hedef Program Kartı -->
+    <section id="calcTargetBanner" class="hidden corp-card rounded-xl p-4 space-y-2.5 border-l-4 border-l-blue-800">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-800">Seçili Hedef Program</span>
+          <h2 id="calcTargetTitle" class="font-bold text-sm sm:text-base text-slate-900 mt-0.5">-</h2>
+          <p id="calcTargetMeta" class="text-xs text-slate-500 mt-0.5">-</p>
+        </div>
+        <button type="button" id="removeCalcTargetBtn" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold">Kaldır</button>
+      </div>
+      <div id="calcTargetStatus" class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 font-medium"></div>
+    </section>
+
+    <!-- Puan Türü Seçimi -->
+    <div class="corp-card rounded-xl p-3 space-y-2">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Hesaplanacak Puan Türü</div>
+      <div class="grid grid-cols-5 gap-1.5">
+        <button type="button" data-field="say" class="field-chip active py-2 px-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 transition-colors">Sayısal</button>
+        <button type="button" data-field="ea" class="field-chip py-2 px-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 transition-colors">Eşit Ağırlık</button>
+        <button type="button" data-field="soz" class="field-chip py-2 px-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 transition-colors">Sözel</button>
+        <button type="button" data-field="tyt" class="field-chip py-2 px-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 transition-colors">TYT</button>
+        <button type="button" data-field="dil" class="field-chip py-2 px-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 transition-colors">Dil</button>
+      </div>
+    </div>
+
+    <!-- OBP Kartı -->
+    <section class="corp-card rounded-xl p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-bold text-sm text-slate-900">Ortaöğretim Başarı Puanı (OBP)</h2>
+          <p class="text-xs text-slate-500">Diploma notunuzu (50–100) giriniz</p>
+        </div>
+        <span id="obpBadge" class="px-2.5 py-1 rounded-md bg-blue-50 border border-blue-200 text-blue-900 font-bold text-xs tabular-nums">+51.00 Puan</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <input id="diplomaSlider" type="range" min="50" max="100" step="0.5" value="85" aria-label="Diploma Notu Kaydırıcı" class="flex-1" />
+        <input id="diplomaInput" type="number" inputmode="decimal" min="50" max="100" step="0.1" value="85" aria-label="Diploma Notu" class="w-20 py-2 px-2 rounded-lg border border-slate-300 bg-slate-50 text-center font-bold text-slate-900 tabular-nums focus:outline-none focus:border-blue-800 focus:bg-white" />
+      </div>
+
+      <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer pt-1">
+        <input id="brokenObp" type="checkbox" class="w-4 h-4 accent-blue-900 rounded border-slate-300" />
+        <span>Önceki yıl yükseköğretim programına yerleştim (OBP katsayısı yarıya düşer)</span>
+      </label>
+    </section>
+
+    <!-- TYT Oturumu -->
+    <section class="corp-card rounded-xl overflow-hidden">
+      <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="font-bold text-sm text-slate-900">1. Oturum: Temel Yeterlilik Testi (TYT)</h2>
+          <p class="text-[11px] text-slate-500">Toplam 120 Soru • 4 yanlış 1 doğruyu götürür</p>
+        </div>
+        <span id="tytNetPill" class="px-2.5 py-1 rounded-md bg-slate-900 text-white font-bold text-xs tabular-nums">0.00 Net</span>
+      </div>
+      <div id="tytContainer" class="divide-y divide-slate-200"></div>
+    </section>
+
+    <!-- AYT / YDT Oturumu -->
+    <section id="aytSection" class="corp-card rounded-xl overflow-hidden">
+      <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 id="aytHeader" class="font-bold text-sm text-slate-900">2. Oturum: Alan Yeterlilik Testleri (AYT)</h2>
+          <p class="text-[11px] text-slate-500">Seçili puan türüne etki eden testler</p>
+        </div>
+        <span id="aytNetPill" class="px-2.5 py-1 rounded-md bg-blue-900 text-white font-bold text-xs tabular-nums">0.00 Net</span>
+      </div>
+      <div id="aytContainer" class="divide-y divide-slate-200"></div>
+    </section>
+
+    <!-- Yıllara Göre Karşılaştırmalı Sıralama Tablosu -->
+    <section id="summaryCard" class="corp-card rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h2 class="font-bold text-sm sm:text-base text-slate-900">Yıllara Göre Başarı Sıralaması Karşılaştırması</h2>
+          <p class="text-xs text-slate-500">ÖSYM geçmiş yıl yığılma verilerine göre hesaplanan tahmini sıralamalar</p>
+        </div>
+        <span id="hamBadge" class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200 tabular-nums">Ham: 100.00</span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-center">
+          <div class="text-[11px] font-semibold text-slate-500">2024 YKS Sıralaması</div>
+          <div id="cardRank2024" class="font-bold text-base sm:text-xl text-slate-800 tabular-nums mt-1">-</div>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-center">
+          <div class="text-[11px] font-semibold text-slate-500">2025 YKS Sıralaması</div>
+          <div id="cardRank2025" class="font-bold text-base sm:text-xl text-slate-800 tabular-nums mt-1">-</div>
+        </div>
+        <div class="p-3 rounded-lg bg-blue-50 border border-blue-200 text-center">
+          <div class="text-[11px] font-bold text-blue-900">2026 Tahmini Sıra</div>
+          <div id="cardRank2026" class="font-extrabold text-base sm:text-xl text-blue-950 tabular-nums mt-1">-</div>
+        </div>
+      </div>
+
+      <div id="uniInsightBox" class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+        Test netlerinizi girdiğinizde, tahmini sıralamanıza karşılık gelen yükseköğretim program aralığı burada özetlenir.
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="goToUnisBtn" class="py-2.5 px-4 rounded-lg bg-blue-900 hover:bg-blue-950 text-white font-semibold text-xs transition-colors">
+          Bu Sıralamaya Uygun Bölümleri İncele →
+        </button>
+        <button type="button" id="waShareBtn" class="py-2.5 px-4 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-semibold text-xs transition-colors">
+          Sonuç Özetini Paylaş
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== 2. SAYFA: ÜNİVERSİTE & BÖLÜM REHBERİ ==================== -->
+  <div id="pageUnis" class="hidden space-y-4">
+
+    <!-- Kurumsal Arama & Filtreleme Paneli -->
+    <section class="corp-card rounded-xl p-4 sm:p-5 space-y-3.5">
+      <div>
+        <h1 class="font-bold text-base sm:text-lg text-slate-900">Yükseköğretim Programları ve Taban Puan Rehberi</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Türkiye'deki 208 devlet ve vakıf üniversitesinin lisans ve ön lisans programlarını, taban puanlarını ve yerleşen ortalama netlerini sorgulayın.</p>
+      </div>
+
+      <!-- Arama Kutusu -->
+      <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 focus-within:border-blue-800 focus-within:bg-white rounded-lg px-3 py-2.5 transition-all">
+        <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="dirSearchInput" type="search" autocomplete="off" placeholder="Üniversite adı, şehir veya bölüm ara (Örn: A, Ankara, Tıp, Hukuk...)" aria-label="Üniversite veya bölüm ara" class="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 font-medium focus:outline-none" />
+        <button type="button" id="dirClearBtn" class="hidden text-xs font-semibold text-slate-500 hover:text-slate-800 px-1.5">Temizle</button>
+      </div>
+
+      <!-- Puan Türü Filtresi -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <button type="button" data-dir-field="all" class="dir-filter active py-1.5 px-3 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 whitespace-nowrap">Tümü</button>
+        <button type="button" data-dir-field="say" class="dir-filter py-1.5 px-3 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 whitespace-nowrap">Sayısal</button>
+        <button type="button" data-dir-field="ea" class="dir-filter py-1.5 px-3 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 whitespace-nowrap">Eşit Ağırlık</button>
+        <button type="button" data-dir-field="soz" class="dir-filter py-1.5 px-3 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 whitespace-nowrap">Sözel</button>
+        <button type="button" data-dir-field="tyt" class="dir-filter py-1.5 px-3 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 whitespace-nowrap">TYT (2 Yıllık)</button>
+        <button type="button" data-dir-field="dil" class="dir-filter py-1.5 px-3 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 whitespace-nowrap">Dil</button>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-200">
+        <span id="dirCountLabel" class="font-medium">208 Üniversite listeleniyor</span>
+        <button type="button" id="dirResetViewBtn" class="hidden text-blue-800 font-semibold hover:underline">← Tüm Üniversite Listesine Dön</button>
+      </div>
+    </section>
+
+    <!-- Seçili Program Detay & Net Kartı -->
+    <section id="dirDetailCard" class="hidden corp-card rounded-xl p-4 sm:p-5 space-y-4 border-l-4 border-l-blue-900">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="dirDetailBadge" class="text-[11px] font-bold uppercase tracking-wider text-blue-800">YÖK Atlas &amp; ÖSYM Merkezi Yerleştirme Verisi</span>
+          <h2 id="dirDetailTitle" class="font-bold text-base sm:text-lg text-slate-900 mt-0.5">-</h2>
+          <p id="dirDetailSub" class="text-xs text-slate-500 mt-0.5">-</p>
+        </div>
+        <button type="button" id="closeDirDetailBtn" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold shrink-0">Kapat</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-center">
+          <div class="text-[11px] text-slate-500 font-medium">Taban Puan</div>
+          <div id="dirDetailScore" class="font-bold text-base text-slate-900 tabular-nums mt-0.5">-</div>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-center">
+          <div class="text-[11px] text-slate-500 font-medium">Başarı Sırası</div>
+          <div id="dirDetailRank" class="font-bold text-base text-blue-900 tabular-nums mt-0.5">-</div>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-center">
+          <div class="text-[11px] text-slate-500 font-medium">Ort. Toplam Net</div>
+          <div id="dirDetailNet" class="font-bold text-base text-emerald-700 tabular-nums mt-0.5">-</div>
+        </div>
+      </div>
+
+      <div id="dirDetailNetsBox" class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-2"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="loadIntoCalcBtn" class="py-2.5 px-4 rounded-lg bg-blue-900 hover:bg-blue-950 text-white font-semibold text-xs transition-colors">
+          Netleri Hesaplama Ekranına Aktar →
+        </button>
+        <a id="yokAtlasOfficialLink" href="https://yokatlas.yok.gov.tr/lisans-anasayfa.php" target="_blank" rel="noopener" class="py-2.5 px-4 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-semibold text-xs text-center transition-colors">
+          YÖK Atlas Resmi Sayfasında Aç ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- Üniversiteler ve Bölümler Listesi -->
+    <section id="dirResultsContainer" class="space-y-2.5"></section>
+
+  </div>
+
+  <!-- SSS & Bilgilendirme (SEO & AdSense Uyumlu) -->
+  <section class="corp-card rounded-xl p-4 sm:p-5 mt-6 space-y-3">
+    <h2 class="font-bold text-sm sm:text-base text-slate-900">YksPusula Hakkında &amp; Sık Sorulan Sorular</h2>
+    <div class="space-y-2.5 text-xs text-slate-600 leading-relaxed border-t border-slate-200 pt-3">
+      <div>
+        <h3 class="font-bold text-slate-800">YksPusula sıralama hesaplaması nasıl çalışır?</h3>
+        <p class="mt-0.5">Girdiğiniz TYT, AYT ve YDT doğru-yanlış sayıları ÖSYM güncel katsayıları ve OBP katkısıyla işlenerek 2024, 2025 ve 2026 yılı yığılma eğrilerine göre karşılaştırmalı başarı sırası tahmin edilir.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-slate-800">Üniversite taban puanları ve netler nereden alınmaktadır?</h3>
+        <p class="mt-0.5">Üniversite &amp; Bölüm Rehberi sekmesinde yer alan program verileri YÖK Atlas merkezi yerleştirme istatistikleri referans alınarak hazırlanmıştır.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Kurumsal Bilgi Modalı -->
+<div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div class="bg-white border border-slate-200 rounded-xl p-5 max-w-lg w-full space-y-3 shadow-xl">
+    <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+      <h3 id="infoModalTitle" class="font-bold text-base text-slate-900">Bilgilendirme</h3>
+      <button type="button" id="closeInfoModalBtn" class="px-2 py-1 rounded bg-slate-100 text-slate-600 text-xs font-semibold">Kapat</button>
+    </div>
+    <div id="infoModalBody" class="text-xs text-slate-600 space-y-2 leading-relaxed"></div>
+  </div>
+</div>
+
+<footer class="py-6 px-4 text-center text-xs text-slate-500 border-t border-slate-200 bg-white mt-8 space-y-2.5">
+  <div class="flex flex-wrap items-center justify-center gap-4 font-semibold text-slate-600">
+    <button type="button" data-info="about" class="info-link hover:text-blue-900">Hakkımızda</button>
+    <span>•</span>
+    <button type="button" data-info="privacy" class="info-link hover:text-blue-900">Gizlilik Politikası</button>
+    <span>•</span>
+    <button type="button" data-info="contact" class="info-link hover:text-blue-900">İletişim</button>
+  </div>
+  <p class="max-w-xl mx-auto">Bu platformdaki hesaplamalar ÖSYM geçmiş dönem merkezi yerleştirme istatistikleri referans alınarak bilgilendirme amacıyla hazırlanmıştır.</p>
+  <p class="text-slate-400">© 2026 YksPusula — Tüm Hakları Saklıdır.</p>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const fmt = n => Math.round(n).toLocaleString('tr-TR');
+  const normTr = s => String(s).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+
+  const TYT_DATA = [
+    { id: 'tyt_tr', name: 'Türkçe', max: 40 },
+    { id: 'tyt_sos', name: 'Sosyal Bilimler', max: 20 },
+    { id: 'tyt_mat', name: 'Temel Matematik', max: 40 },
+    { id: 'tyt_fen', name: 'Fen Bilimleri', max: 20 }
+  ];
+
+  const AYT_DATA = {
+    say: [
+      { id: 'ayt_mat', name: 'AYT Matematik', max: 40 },
+      { id: 'ayt_fiz', name: 'Fizik', max: 14 },
+      { id: 'ayt_kim', name: 'Kimya', max: 13 },
+      { id: 'ayt_biy', name: 'Biyoloji', max: 13 }
+    ],
+    ea: [
+      { id: 'ayt_mat', name: 'AYT Matematik', max: 40 },
+      { id: 'ayt_edb', name: 'Türk Dili ve Edebiyatı', max: 24 },
+      { id: 'ayt_tar1', name: 'Tarih-1', max: 10 },
+      { id: 'ayt_cog1', name: 'Coğrafya-1', max: 6 }
+    ],
+    soz: [
+      { id: 'ayt_edb', name: 'Türk Dili ve Edebiyatı', max: 24 },
+      { id: 'ayt_tar1', name: 'Tarih-1', max: 10 },
+      { id: 'ayt_cog1', name: 'Coğrafya-1', max: 6 },
+      { id: 'ayt_tar2', name: 'Tarih-2', max: 11 },
+      { id: 'ayt_cog2', name: 'Coğrafya-2', max: 11 },
+      { id: 'ayt_fel', name: 'Felsefe Grubu', max: 12 },
+      { id: 'ayt_din', name: 'Din Kültürü ve Ahlak Bilgisi', max: 6 }
+    ],
+    dil: [
+      { id: 'ydt_dil', name: 'YDT Yabancı Dil', max: 80 }
+    ],
+    tyt: []
+  };
+
+  const FIELD_LABELS = { say: 'Sayısal', ea: 'Eşit Ağırlık', soz: 'Sözel', tyt: 'TYT', dil: 'Dil' };
+
+  const CURVES = {
+    say: [[560, 1], [540, 1200], [520, 5800], [500, 15500], [480, 31000], [460, 52000], [440, 78000], [420, 110000], [400, 148000], [370, 215000], [340, 305000], [300, 460000], [250, 720000], [180, 1200000]],
+    ea:  [[550, 1], [520, 850], [490, 4200], [460, 14000], [430, 34000], [400, 68000], [370, 122000], [340, 205000], [310, 320000], [280, 480000], [240, 760000], [180, 1250000]],
+    soz: [[540, 1], [500, 650], [470, 3400], [440, 11500], [410, 28000], [380, 59000], [350, 110000], [320, 190000], [290, 310000], [250, 540000], [180, 1150000]],
+    tyt: [[560, 1], [520, 1800], [490, 9500], [460, 28000], [430, 62000], [400, 118000], [370, 205000], [340, 330000], [310, 510000], [280, 760000], [240, 1250000], [180, 2100000]],
+    dil: [[550, 1], [510, 900], [480, 3200], [450, 7800], [420, 15500], [390, 27000], [350, 48000], [300, 82000], [220, 145000]]
+  };
+
+  const ALL_UNIVERSITIES = [
+    ["Abdullah Gül Üniversitesi", "Kayseri", "Devlet", 1.15],
+    ["Acıbadem Mehmet Ali Aydınlar Üniversitesi", "İstanbul", "Vakıf", 1.18],
+    ["Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi", "Adana", "Devlet", 0.96],
+    ["Adıyaman Üniversitesi", "Adıyaman", "Devlet", 0.85],
+    ["Afyon Kocatepe Üniversitesi", "Afyonkarahisar", "Devlet", 0.90],
+    ["Afyonkarahisar Sağlık Bilimleri Üniversitesi", "Afyonkarahisar", "Devlet", 0.92],
+    ["Ağrı İbrahim Çeçen Üniversitesi", "Ağrı", "Devlet", 0.80],
+    ["Akdeniz Üniversitesi", "Antalya", "Devlet", 1.12],
+    ["Aksaray Üniversitesi", "Aksaray", "Devlet", 0.87],
+    ["Alanya Alaaddin Keykubat Üniversitesi", "Antalya", "Devlet", 0.91],
+    ["Alanya Üniversitesi", "Antalya", "Vakıf", 0.84],
+    ["Altınbaş Üniversitesi", "İstanbul", "Vakıf", 0.94],
+    ["Amasya Üniversitesi", "Amasya", "Devlet", 0.87],
+    ["Anadolu Üniversitesi", "Eskişehir", "Devlet", 1.10],
+    ["Anka Teknoloji Üniversitesi", "Ankara", "Vakıf", 0.88],
+    ["Ankara Bilim Üniversitesi", "Ankara", "Vakıf", 0.93],
+    ["Ankara Hacı Bayram Veli Üniversitesi", "Ankara", "Devlet", 1.08],
+    ["Ankara Medipol Üniversitesi", "Ankara", "Vakıf", 0.96],
+    ["Ankara Müzik ve Güzel Sanatlar Üniversitesi", "Ankara", "Devlet", 0.92],
+    ["Ankara Sosyal Bilimler Üniversitesi", "Ankara", "Devlet", 1.12],
+    ["Ankara Üniversitesi", "Ankara", "Devlet", 1.24],
+    ["Ankara Yıldırım Beyazıt Üniversitesi", "Ankara", "Devlet", 1.10],
+    ["Antalya Belek Üniversitesi", "Antalya", "Vakıf", 0.83],
+    ["Antalya Bilim Üniversitesi", "Antalya", "Vakıf", 0.95],
+    ["Ardahan Üniversitesi", "Ardahan", "Devlet", 0.78],
+    ["Artvin Çoruh Üniversitesi", "Artvin", "Devlet", 0.81],
+    ["Ataşehir Adıgüzel Meslek Yüksekokulu", "İstanbul", "Vakıf", 0.82],
+    ["Atatürk Üniversitesi", "Erzurum", "Devlet", 1.02],
+    ["Atılım Üniversitesi", "Ankara", "Vakıf", 1.00],
+    ["Avrasya Üniversitesi", "Trabzon", "Vakıf", 0.83],
+    ["Aydın Adnan Menderes Üniversitesi", "Aydın", "Devlet", 0.98],
+    ["Bahçeşehir Üniversitesi", "İstanbul", "Vakıf", 1.16],
+    ["Balıkesir Üniversitesi", "Balıkesir", "Devlet", 0.95],
+    ["Bandırma Onyedi Eylül Üniversitesi", "Balıkesir", "Devlet", 0.91],
+    ["Bartın Üniversitesi", "Bartın", "Devlet", 0.85],
+    ["Başkent Üniversitesi", "Ankara", "Vakıf", 1.06],
+    ["Batman Üniversitesi", "Batman", "Devlet", 0.82],
+    ["Bayburt Üniversitesi", "Bayburt", "Devlet", 0.80],
+    ["Beykoz Üniversitesi", "İstanbul", "Vakıf", 0.88],
+    ["Bezm-i Âlem Vakıf Üniversitesi", "İstanbul", "Vakıf", 1.12],
+    ["Bilecik Şeyh Edebali Üniversitesi", "Bilecik", "Devlet", 0.87],
+    ["Bingöl Üniversitesi", "Bingöl", "Devlet", 0.81],
+    ["Biruni Üniversitesi", "İstanbul", "Vakıf", 0.98],
+    ["Bitlis Eren Üniversitesi", "Bitlis", "Devlet", 0.80],
+    ["Boğaziçi Üniversitesi", "İstanbul", "Devlet", 1.38],
+    ["Bolu Abant İzzet Baysal Üniversitesi", "Bolu", "Devlet", 0.96],
+    ["Burdur Mehmet Akif Ersoy Üniversitesi", "Burdur", "Devlet", 0.89],
+    ["Bursa Teknik Üniversitesi", "Bursa", "Devlet", 1.05],
+    ["Bursa Uludağ Üniversitesi", "Bursa", "Devlet", 1.10],
+    ["Çağ Üniversitesi", "Mersin", "Vakıf", 0.85],
+    ["Çanakkale Onsekiz Mart Üniversitesi", "Çanakkale", "Devlet", 0.98],
+    ["Çankaya Üniversitesi", "Ankara", "Vakıf", 1.04],
+    ["Çankırı Karatekin Üniversitesi", "Çankırı", "Devlet", 0.85],
+    ["Çukurova Üniversitesi", "Adana", "Devlet", 1.08],
+    ["Demiroğlu Bilim Üniversitesi", "İstanbul", "Vakıf", 0.95],
+    ["Dicle Üniversitesi", "Diyarbakır", "Devlet", 0.95],
+    ["Doğuş Üniversitesi", "İstanbul", "Vakıf", 0.92],
+    ["Dokuz Eylül Üniversitesi", "İzmir", "Devlet", 1.15],
+    ["Düzce Üniversitesi", "Düzce", "Devlet", 0.92],
+    ["Ege Üniversitesi", "İzmir", "Devlet", 1.18],
+    ["Erciyes Üniversitesi", "Kayseri", "Devlet", 1.07],
+    ["Erzincan Binali Yıldırım Üniversitesi", "Erzincan", "Devlet", 0.86],
+    ["Erzurum Teknik Üniversitesi", "Erzurum", "Devlet", 0.94],
+    ["Eskişehir Osmangazi Üniversitesi", "Eskişehir", "Devlet", 1.11],
+    ["Eskişehir Teknik Üniversitesi", "Eskişehir", "Devlet", 1.12],
+    ["Fatih Sultan Mehmet Vakıf Üniversitesi", "İstanbul", "Vakıf", 0.96],
+    ["Fenerbahçe Üniversitesi", "İstanbul", "Vakıf", 0.93],
+    ["Fırat Üniversitesi", "Elazığ", "Devlet", 0.96],
+    ["Galatasaray Üniversitesi", "İstanbul", "Devlet", 1.34],
+    ["Gazi Üniversitesi", "Ankara", "Devlet", 1.20],
+    ["Gaziantep İslam Bilim ve Teknoloji Üniversitesi", "Gaziantep", "Devlet", 0.86],
+    ["Gaziantep Üniversitesi", "Gaziantep", "Devlet", 1.00],
+    ["Gebze Teknik Üniversitesi", "Kocaeli", "Devlet", 1.18],
+    ["Giresun Üniversitesi", "Giresun", "Devlet", 0.86],
+    ["Gümüşhane Üniversitesi", "Gümüşhane", "Devlet", 0.82],
+    ["Hacettepe Üniversitesi", "Ankara", "Devlet", 1.32],
+    ["Hakkari Üniversitesi", "Hakkari", "Devlet", 0.78],
+    ["Haliç Üniversitesi", "İstanbul", "Vakıf", 0.90],
+    ["Harran Üniversitesi", "Şanlıurfa", "Devlet", 0.87],
+    ["Hasan Kalyoncu Üniversitesi", "Gaziantep", "Vakıf", 0.91],
+    ["Hatay Mustafa Kemal Üniversitesi", "Hatay", "Devlet", 0.90],
+    ["Hitit Üniversitesi", "Çorum", "Devlet", 0.87],
+    ["Iğdır Üniversitesi", "Iğdır", "Devlet", 0.79],
+    ["Isparta Uygulamalı Bilimler Üniversitesi", "Isparta", "Devlet", 0.88],
+    ["Işık Üniversitesi", "İstanbul", "Vakıf", 0.94],
+    ["İbn Haldun Üniversitesi", "İstanbul", "Vakıf", 1.15],
+    ["İhsan Doğramacı Bilkent Üniversitesi", "Ankara", "Vakıf", 1.37],
+    ["İnönü Üniversitesi", "Malatya", "Devlet", 0.96],
+    ["İskenderun Teknik Üniversitesi", "Hatay", "Devlet", 0.89],
+    ["İstanbul Arel Üniversitesi", "İstanbul", "Vakıf", 0.88],
+    ["İstanbul Atlas Üniversitesi", "İstanbul", "Vakıf", 0.91],
+    ["İstanbul Aydın Üniversitesi", "İstanbul", "Vakıf", 0.95],
+    ["İstanbul Beykent Üniversitesi", "İstanbul", "Vakıf", 0.90],
+    ["İstanbul Bilgi Üniversitesi", "İstanbul", "Vakıf", 1.06],
+    ["İstanbul Esenyurt Üniversitesi", "İstanbul", "Vakıf", 0.83],
+    ["İstanbul Galata Üniversitesi", "İstanbul", "Vakıf", 0.86],
+    ["İstanbul Gedik Üniversitesi", "İstanbul", "Vakıf", 0.85],
+    ["İstanbul Gelişim Üniversitesi", "İstanbul", "Vakıf", 0.89],
+    ["İstanbul Kent Üniversitesi", "İstanbul", "Vakıf", 0.88],
+    ["İstanbul Kültür Üniversitesi", "İstanbul", "Vakıf", 0.95],
+    ["İstanbul Medeniyet Üniversitesi", "İstanbul", "Devlet", 1.12],
+    ["İstanbul Medipol Üniversitesi", "İstanbul", "Vakıf", 1.08],
+    ["İstanbul Nişantaşı Üniversitesi", "İstanbul", "Vakıf", 0.87],
+    ["İstanbul Okan Üniversitesi", "İstanbul", "Vakıf", 0.91],
+    ["İstanbul Rumeli Üniversitesi", "İstanbul", "Vakıf", 0.84],
+    ["İstanbul Sabahattin Zaim Üniversitesi", "İstanbul", "Vakıf", 0.95],
+    ["İstanbul Sağlık ve Sosyal Bilimler MYO", "İstanbul", "Vakıf", 0.82],
+    ["İstanbul Sağlık ve Teknoloji Üniversitesi", "İstanbul", "Vakıf", 0.92],
+    ["İstanbul Şişli Meslek Yüksekokulu", "İstanbul", "Vakıf", 0.82],
+    ["İstanbul Teknik Üniversitesi (İTÜ)", "İstanbul", "Devlet", 1.34],
+    ["İstanbul Ticaret Üniversitesi", "İstanbul", "Vakıf", 0.94],
+    ["İstanbul Topkapı Üniversitesi", "İstanbul", "Vakıf", 0.86],
+    ["İstanbul Üniversitesi", "İstanbul", "Devlet", 1.24],
+    ["İstanbul Üniversitesi-Cerrahpaşa", "İstanbul", "Devlet", 1.26],
+    ["İstanbul Yeni Yüzyıl Üniversitesi", "İstanbul", "Vakıf", 0.88],
+    ["İstinye Üniversitesi", "İstanbul", "Vakıf", 1.02],
+    ["İzmir Bakırçay Üniversitesi", "İzmir", "Devlet", 1.00],
+    ["İzmir Demokrasi Üniversitesi", "İzmir", "Devlet", 0.99],
+    ["İzmir Ekonomi Üniversitesi", "İzmir", "Vakıf", 1.06],
+    ["İzmir Katip Çelebi Üniversitesi", "İzmir", "Devlet", 1.05],
+    ["İzmir Kavram Meslek Yüksekokulu", "İzmir", "Vakıf", 0.83],
+    ["İzmir Tınaztepe Üniversitesi", "İzmir", "Vakıf", 0.90],
+    ["İzmir Yüksek Teknoloji Enstitüsü (İYTE)", "İzmir", "Devlet", 1.22],
+    ["Kadir Has Üniversitesi", "İstanbul", "Vakıf", 1.07],
+    ["Kafkas Üniversitesi", "Kars", "Devlet", 0.82],
+    ["Kahramanmaraş İstiklal Üniversitesi", "Kahramanmaraş", "Devlet", 0.84],
+    ["Kahramanmaraş Sütçü İmam Üniversitesi", "Kahramanmaraş", "Devlet", 0.90],
+    ["Kapadokya Üniversitesi", "Nevşehir", "Vakıf", 0.86],
+    ["Karabük Üniversitesi", "Karabük", "Devlet", 0.88],
+    ["Karadeniz Teknik Üniversitesi (KTÜ)", "Trabzon", "Devlet", 1.05],
+    ["Karamanoğlu Mehmetbey Üniversitesi", "Karaman", "Devlet", 0.86],
+    ["Kastamonu Üniversitesi", "Kastamonu", "Devlet", 0.85],
+    ["Kayseri Üniversitesi", "Kayseri", "Devlet", 0.90],
+    ["Kırıkkale Üniversitesi", "Kırıkkale", "Devlet", 0.92],
+    ["Kırklareli Üniversitesi", "Kırklareli", "Devlet", 0.88],
+    ["Kırşehir Ahi Evran Üniversitesi", "Kırşehir", "Devlet", 0.87],
+    ["Kilis 7 Aralık Üniversitesi", "Kilis", "Devlet", 0.80],
+    ["Kocaeli Sağlık ve Teknoloji Üniversitesi", "Kocaeli", "Vakıf", 0.88],
+    ["Kocaeli Üniversitesi", "Kocaeli", "Devlet", 1.08],
+    ["Koç Üniversitesi", "İstanbul", "Vakıf", 1.39],
+    ["Konya Gıda ve Tarım Üniversitesi", "Konya", "Vakıf", 0.93],
+    ["Konya Teknik Üniversitesi", "Konya", "Devlet", 1.02],
+    ["KTO Karatay Üniversitesi", "Konya", "Vakıf", 0.92],
+    ["Kütahya Dumlupınar Üniversitesi", "Kütahya", "Devlet", 0.90],
+    ["Kütahya Sağlık Bilimleri Üniversitesi", "Kütahya", "Devlet", 0.91],
+    ["Lokman Hekim Üniversitesi", "Ankara", "Vakıf", 0.95],
+    ["Malatya Turgut Özal Üniversitesi", "Malatya", "Devlet", 0.86],
+    ["Maltepe Üniversitesi", "İstanbul", "Vakıf", 0.93],
+    ["Manisa Celal Bayar Üniversitesi", "Manisa", "Devlet", 0.98],
+    ["Mardin Artuklu Üniversitesi", "Mardin", "Devlet", 0.83],
+    ["Marmara Üniversitesi", "İstanbul", "Devlet", 1.22],
+    ["MEF Üniversitesi", "İstanbul", "Vakıf", 1.08],
+    ["Mersin Üniversitesi", "Mersin", "Devlet", 1.02],
+    ["Mimar Sinan Güzel Sanatlar Üniversitesi", "İstanbul", "Devlet", 1.12],
+    ["Mudanya Üniversitesi", "Bursa", "Vakıf", 0.86],
+    ["Muğla Sıtkı Koçman Üniversitesi", "Muğla", "Devlet", 1.00],
+    ["Munzur Üniversitesi", "Tunceli", "Devlet", 0.80],
+    ["Muş Alparslan Üniversitesi", "Muş", "Devlet", 0.80],
+    ["Necmettin Erbakan Üniversitesi", "Konya", "Devlet", 1.02],
+    ["Nevşehir Hacı Bektaş Veli Üniversitesi", "Nevşehir", "Devlet", 0.87],
+    ["Niğde Ömer Halisdemir Üniversitesi", "Niğde", "Devlet", 0.88],
+    ["Nuh Naci Yazgan Üniversitesi", "Kayseri", "Vakıf", 0.90],
+    ["Ondokuz Mayıs Üniversitesi", "Samsun", "Devlet", 1.05],
+    ["Ordu Üniversitesi", "Ordu", "Devlet", 0.88],
+    ["Orta Doğu Teknik Üniversitesi (ODTÜ)", "Ankara", "Devlet", 1.36],
+    ["Osmaniye Korkut Ata Üniversitesi", "Osmaniye", "Devlet", 0.84],
+    ["Ostim Teknik Üniversitesi", "Ankara", "Vakıf", 0.91],
+    ["Özyeğin Üniversitesi", "İstanbul", "Vakıf", 1.16],
+    ["Pamukkale Üniversitesi", "Denizli", "Devlet", 1.02],
+    ["Piri Reis Üniversitesi", "İstanbul", "Vakıf", 0.95],
+    ["Recep Tayyip Erdoğan Üniversitesi", "Rize", "Devlet", 0.90],
+    ["Sabancı Üniversitesi", "İstanbul", "Vakıf", 1.36],
+    ["Sağlık Bilimleri Üniversitesi", "İstanbul", "Devlet", 1.14],
+    ["Sakarya Uygulamalı Bilimler Üniversitesi", "Sakarya", "Devlet", 0.94],
+    ["Sakarya Üniversitesi", "Sakarya", "Devlet", 1.05],
+    ["Samsun Üniversitesi", "Samsun", "Devlet", 0.93],
+    ["Sanko Üniversitesi", "Gaziantep", "Vakıf", 0.94],
+    ["Selçuk Üniversitesi", "Konya", "Devlet", 1.03],
+    ["Siirt Üniversitesi", "Siirt", "Devlet", 0.80],
+    ["Sinop Üniversitesi", "Sinop", "Devlet", 0.83],
+    ["Sivas Bilim ve Teknoloji Üniversitesi", "Sivas", "Devlet", 0.89],
+    ["Sivas Cumhuriyet Üniversitesi", "Sivas", "Devlet", 0.93],
+    ["Süleyman Demirel Üniversitesi", "Isparta", "Devlet", 0.98],
+    ["Şırnak Üniversitesi", "Şırnak", "Devlet", 0.78],
+    ["Tarsus Üniversitesi", "Mersin", "Devlet", 0.88],
+    ["TED Üniversitesi", "Ankara", "Vakıf", 1.08],
+    ["Tekirdağ Namık Kemal Üniversitesi", "Tekirdağ", "Devlet", 0.95],
+    ["TOBB Ekonomi ve Teknoloji Üniversitesi", "Ankara", "Vakıf", 1.26],
+    ["Tokat Gaziosmanpaşa Üniversitesi", "Tokat", "Devlet", 0.89],
+    ["Toros Üniversitesi", "Mersin", "Vakıf", 0.85],
+    ["Trabzon Üniversitesi", "Trabzon", "Devlet", 0.90],
+    ["Trakya Üniversitesi", "Edirne", "Devlet", 0.97],
+    ["Türk-Alman Üniversitesi", "İstanbul", "Devlet", 1.20],
+    ["Türk Hava Kurumu Üniversitesi", "Ankara", "Vakıf", 0.92],
+    ["Türkiye Uluslararası İslam, Bilim ve Teknoloji Üni.", "İstanbul", "Devlet", 0.90],
+    ["Ufuk Üniversitesi", "Ankara", "Vakıf", 0.92],
+    ["Uşak Üniversitesi", "Uşak", "Devlet", 0.87],
+    ["Üsküdar Üniversitesi", "İstanbul", "Vakıf", 0.95],
+    ["Van Yüzüncü Yıl Üniversitesi", "Van", "Devlet", 0.89],
+    ["Yalova Üniversitesi", "Yalova", "Devlet", 0.92],
+    ["Yaşar Üniversitesi", "İzmir", "Vakıf", 1.03],
+    ["Yeditepe Üniversitesi", "İstanbul", "Vakıf", 1.08],
+    ["Yıldız Teknik Üniversitesi (YTÜ)", "İstanbul", "Devlet", 1.25],
+    ["Yozgat Bozok Üniversitesi", "Yozgat", "Devlet", 0.85],
+    ["Yüksek İhtisas Üniversitesi", "Ankara", "Vakıf", 0.93],
+    ["Zonguldak Bülent Ecevit Üniversitesi", "Zonguldak", "Devlet", 0.91]
+  ];
+
+  const DEPT_TEMPLATES = [
+    { dept: 'Tıp Fakültesi', field: 'say', baseScore: 498, baseRank: 15500, nets: { tyt_tr:34, tyt_sos:17, tyt_mat:35, tyt_fen:17, ayt_mat:34, ayt_fiz:11, ayt_kim:11, ayt_biy:11 } },
+    { dept: 'Diş Hekimliği', field: 'say', baseScore: 468, baseRank: 34000, nets: { tyt_tr:32, tyt_sos:16, tyt_mat:32, tyt_fen:16, ayt_mat:30, ayt_fiz:10, ayt_kim:10, ayt_biy:10 } },
+    { dept: 'Eczacılık', field: 'say', baseScore: 448, baseRank: 49000, nets: { tyt_tr:31, tyt_sos:15, tyt_mat:30, tyt_fen:15, ayt_mat:28, ayt_fiz:9, ayt_kim:10, ayt_biy:9 } },
+    { dept: 'Bilgisayar Mühendisliği', field: 'say', baseScore: 442, baseRank: 58000, nets: { tyt_tr:31, tyt_sos:14, tyt_mat:30, tyt_fen:14, ayt_mat:27, ayt_fiz:9, ayt_kim:9, ayt_biy:8 } },
+    { dept: 'Yazılım Mühendisliği', field: 'say', baseScore: 432, baseRank: 69000, nets: { tyt_tr:30, tyt_sos:14, tyt_mat:29, tyt_fen:14, ayt_mat:26, ayt_fiz:9, ayt_kim:9, ayt_biy:8 } },
+    { dept: 'Yapay Zeka ve Veri Mühendisliği', field: 'say', baseScore: 438, baseRank: 62000, nets: { tyt_tr:31, tyt_sos:14, tyt_mat:30, tyt_fen:14, ayt_mat:27, ayt_fiz:9, ayt_kim:9, ayt_biy:8 } },
+    { dept: 'Elektrik-Elektronik Mühendisliği', field: 'say', baseScore: 416, baseRank: 88000, nets: { tyt_tr:29, tyt_sos:13, tyt_mat:26, tyt_fen:13, ayt_mat:24, ayt_fiz:8, ayt_kim:8, ayt_biy:7 } },
+    { dept: 'Endüstri Mühendisliği', field: 'say', baseScore: 414, baseRank: 91000, nets: { tyt_tr:29, tyt_sos:14, tyt_mat:26, tyt_fen:12, ayt_mat:23, ayt_fiz:8, ayt_kim:8, ayt_biy:7 } },
+    { dept: 'Makine Mühendisliği', field: 'say', baseScore: 404, baseRank: 104000, nets: { tyt_tr:28, tyt_sos:13, tyt_mat:25, tyt_fen:12, ayt_mat:22, ayt_fiz:8, ayt_kim:7, ayt_biy:7 } },
+    { dept: 'Mekatronik Mühendisliği', field: 'say', baseScore: 396, baseRank: 118000, nets: { tyt_tr:28, tyt_sos:13, tyt_mat:24, tyt_fen:12, ayt_mat:20, ayt_fiz:7, ayt_kim:7, ayt_biy:6 } },
+    { dept: 'Biyomedikal Mühendisliği', field: 'say', baseScore: 386, baseRank: 136000, nets: { tyt_tr:27, tyt_sos:13, tyt_mat:22, tyt_fen:11, ayt_mat:18, ayt_fiz:7, ayt_kim:7, ayt_biy:7 } },
+    { dept: 'İnşaat Mühendisliği', field: 'say', baseScore: 368, baseRank: 175000, nets: { tyt_tr:26, tyt_sos:12, tyt_mat:19, tyt_fen:10, ayt_mat:15, ayt_fiz:6, ayt_kim:6, ayt_biy:5 } },
+    { dept: 'Mimarlık', field: 'say', baseScore: 388, baseRank: 132000, nets: { tyt_tr:28, tyt_sos:13, tyt_mat:22, tyt_fen:11, ayt_mat:19, ayt_fiz:7, ayt_kim:7, ayt_biy:6 } },
+    { dept: 'İç Mimarlık', field: 'say', baseScore: 362, baseRank: 188000, nets: { tyt_tr:26, tyt_sos:12, tyt_mat:18, tyt_fen:9, ayt_mat:14, ayt_fiz:5, ayt_kim:6, ayt_biy:5 } },
+    { dept: 'Hemşirelik', field: 'say', baseScore: 376, baseRank: 158000, nets: { tyt_tr:26, tyt_sos:12, tyt_mat:18, tyt_fen:9, ayt_mat:14, ayt_fiz:5, ayt_kim:5, ayt_biy:6 } },
+    { dept: 'Fizyoterapi ve Rehabilitasyon', field: 'say', baseScore: 366, baseRank: 180000, nets: { tyt_tr:26, tyt_sos:12, tyt_mat:17, tyt_fen:9, ayt_mat:13, ayt_fiz:5, ayt_kim:5, ayt_biy:6 } },
+    { dept: 'Beslenme ve Diyetetik', field: 'say', baseScore: 360, baseRank: 195000, nets: { tyt_tr:26, tyt_sos:12, tyt_mat:16, tyt_fen:9, ayt_mat:12, ayt_fiz:5, ayt_kim:5, ayt_biy:6 } },
+    { dept: 'Ebelik', field: 'say', baseScore: 356, baseRank: 205000, nets: { tyt_tr:25, tyt_sos:12, tyt_mat:15, tyt_fen:8, ayt_mat:12, ayt_fiz:4, ayt_kim:5, ayt_biy:6 } },
+    { dept: 'Moleküler Biyoloji ve Genetik', field: 'say', baseScore: 382, baseRank: 145000, nets: { tyt_tr:27, tyt_sos:13, tyt_mat:21, tyt_fen:11, ayt_mat:17, ayt_fiz:6, ayt_kim:7, ayt_biy:8 } },
+    { dept: 'Veterinerlik', field: 'say', baseScore: 392, baseRank: 124000, nets: { tyt_tr:27, tyt_sos:13, tyt_mat:22, tyt_fen:11, ayt_mat:19, ayt_fiz:7, ayt_kim:7, ayt_biy:8 } },
+    { dept: 'İlköğretim Matematik Öğretmenliği', field: 'say', baseScore: 398, baseRank: 112000, nets: { tyt_tr:28, tyt_sos:13, tyt_mat:24, tyt_fen:11, ayt_mat:21, ayt_fiz:7, ayt_kim:7, ayt_biy:7 } },
+    { dept: 'Hukuk Fakültesi', field: 'ea', baseScore: 432, baseRank: 31000, nets: { tyt_tr:31, tyt_sos:15, tyt_mat:22, tyt_fen:7, ayt_mat:21, ayt_edb:18, ayt_tar1:7, ayt_cog1:5 } },
+    { dept: 'Psikoloji', field: 'ea', baseScore: 402, baseRank: 62000, nets: { tyt_tr:29, tyt_sos:14, tyt_mat:19, tyt_fen:6, ayt_mat:17, ayt_edb:16, ayt_tar1:7, ayt_cog1:4 } },
+    { dept: 'Yönetim Bilişim Sistemleri (YBS)', field: 'ea', baseScore: 392, baseRank: 76000, nets: { tyt_tr:28, tyt_sos:14, tyt_mat:18, tyt_fen:6, ayt_mat:16, ayt_edb:15, ayt_tar1:6, ayt_cog1:4 } },
+    { dept: 'İşletme', field: 'ea', baseScore: 368, baseRank: 118000, nets: { tyt_tr:27, tyt_sos:13, tyt_mat:15, tyt_fen:5, ayt_mat:13, ayt_edb:14, ayt_tar1:6, ayt_cog1:4 } },
+    { dept: 'İktisat', field: 'ea', baseScore: 362, baseRank: 132000, nets: { tyt_tr:26, tyt_sos:13, tyt_mat:15, tyt_fen:5, ayt_mat:13, ayt_edb:13, ayt_tar1:6, ayt_cog1:4 } },
+    { dept: 'Uluslararası İlişkiler', field: 'ea', baseScore: 358, baseRank: 142000, nets: { tyt_tr:26, tyt_sos:13, tyt_mat:14, tyt_fen:5, ayt_mat:12, ayt_edb:14, ayt_tar1:6, ayt_cog1:4 } },
+    { dept: 'Siyaset Bilimi ve Kamu Yönetimi', field: 'ea', baseScore: 352, baseRank: 158000, nets: { tyt_tr:26, tyt_sos:13, tyt_mat:13, tyt_fen:4, ayt_mat:11, ayt_edb:14, ayt_tar1:6, ayt_cog1:4 } },
+    { dept: 'Rehberlik ve Psikolojik Danışmanlık (PDR)', field: 'ea', baseScore: 378, baseRank: 98000, nets: { tyt_tr:28, tyt_sos:14, tyt_mat:16, tyt_fen:5, ayt_mat:14, ayt_edb:15, ayt_tar1:6, ayt_cog1:4 } },
+    { dept: 'Sınıf Öğretmenliği', field: 'ea', baseScore: 374, baseRank: 106000, nets: { tyt_tr:27, tyt_sos:13, tyt_mat:15, tyt_fen:5, ayt_mat:14, ayt_edb:15, ayt_tar1:6, ayt_cog1:4 } },
+    { dept: 'Sosyoloji', field: 'ea', baseScore: 338, baseRank: 205000, nets: { tyt_tr:25, tyt_sos:12, tyt_mat:11, tyt_fen:4, ayt_mat:9, ayt_edb:13, ayt_tar1:5, ayt_cog1:4 } },
+    { dept: 'Uluslararası Ticaret ve Finansman', field: 'ea', baseScore: 364, baseRank: 126000, nets: { tyt_tr:27, tyt_sos:13, tyt_mat:15, tyt_fen:5, ayt_mat:13, ayt_edb:14, ayt_tar1:6, ayt_cog1:4 } },
+    { dept: 'Özel Eğitim Öğretmenliği', field: 'soz', baseScore: 412, baseRank: 22000, nets: { tyt_tr:31, tyt_sos:16, tyt_mat:13, tyt_fen:4, ayt_edb:19, ayt_tar1:8, ayt_cog1:5, ayt_tar2:9, ayt_cog2:9, ayt_fel:9, ayt_din:5 } },
+    { dept: 'Türkçe Öğretmenliği', field: 'soz', baseScore: 394, baseRank: 36000, nets: { tyt_tr:30, tyt_sos:15, tyt_mat:11, tyt_fen:4, ayt_edb:18, ayt_tar1:7, ayt_cog1:5, ayt_tar2:8, ayt_cog2:8, ayt_fel:8, ayt_din:5 } },
+    { dept: 'Okul Öncesi Öğretmenliği', field: 'soz', baseScore: 388, baseRank: 42000, nets: { tyt_tr:29, tyt_sos:15, tyt_mat:11, tyt_fen:4, ayt_edb:17, ayt_tar1:7, ayt_cog1:5, ayt_tar2:8, ayt_cog2:8, ayt_fel:8, ayt_din:5 } },
+    { dept: 'Gastronomi ve Mutfak Sanatları', field: 'soz', baseScore: 382, baseRank: 49000, nets: { tyt_tr:29, tyt_sos:14, tyt_mat:11, tyt_fen:4, ayt_edb:17, ayt_tar1:7, ayt_cog1:5, ayt_tar2:7, ayt_cog2:8, ayt_fel:8, ayt_din:5 } },
+    { dept: 'Radyo, Televizyon ve Sinema', field: 'soz', baseScore: 356, baseRank: 88000, nets: { tyt_tr:27, tyt_sos:13, tyt_mat:9, tyt_fen:3, ayt_edb:15, ayt_tar1:6, ayt_cog1:4, ayt_tar2:7, ayt_cog2:7, ayt_fel:7, ayt_din:4 } },
+    { dept: 'Yeni Medya ve İletişim', field: 'soz', baseScore: 352, baseRank: 96000, nets: { tyt_tr:27, tyt_sos:13, tyt_mat:9, tyt_fen:3, ayt_edb:15, ayt_tar1:6, ayt_cog1:4, ayt_tar2:6, ayt_cog2:7, ayt_fel:7, ayt_din:4 } },
+    { dept: 'Tarih', field: 'soz', baseScore: 344, baseRank: 112000, nets: { tyt_tr:26, tyt_sos:13, tyt_mat:8, tyt_fen:3, ayt_edb:14, ayt_tar1:7, ayt_cog1:4, ayt_tar2:7, ayt_cog2:6, ayt_fel:6, ayt_din:4 } },
+    { dept: 'Türk Dili ve Edebiyatı', field: 'soz', baseScore: 348, baseRank: 104000, nets: { tyt_tr:27, tyt_sos:13, tyt_mat:8, tyt_fen:3, ayt_edb:16, ayt_tar1:6, ayt_cog1:4, ayt_tar2:6, ayt_cog2:6, ayt_fel:6, ayt_din:4 } },
+    { dept: 'İngilizce Öğretmenliği', field: 'dil', baseScore: 422, baseRank: 17500, nets: { tyt_tr:30, tyt_sos:14, tyt_mat:16, tyt_fen:6, ydt_dil:66 } },
+    { dept: 'İngilizce Mütercim ve Tercümanlık', field: 'dil', baseScore: 414, baseRank: 21000, nets: { tyt_tr:30, tyt_sos:14, tyt_mat:15, tyt_fen:6, ydt_dil:64 } },
+    { dept: 'İngiliz Dili ve Edebiyatı', field: 'dil', baseScore: 398, baseRank: 28000, nets: { tyt_tr:28, tyt_sos:13, tyt_mat:14, tyt_fen:5, ydt_dil:60 } },
+    { dept: 'Turizm Rehberliği', field: 'dil', baseScore: 365, baseRank: 46000, nets: { tyt_tr:26, tyt_sos:12, tyt_mat:11, tyt_fen:4, ydt_dil:52 } },
+    { dept: 'İlk ve Acil Yardım (Paramedik - 2 Yıllık)', field: 'tyt', baseScore: 368, baseRank: 210000, nets: { tyt_tr:27, tyt_sos:13, tyt_mat:18, tyt_fen:8 } },
+    { dept: 'Anestezi (2 Yıllık)', field: 'tyt', baseScore: 358, baseRank: 235000, nets: { tyt_tr:26, tyt_sos:13, tyt_mat:17, tyt_fen:8 } },
+    { dept: 'Tıbbi Görüntüleme Teknikleri (2 Yıllık)', field: 'tyt', baseScore: 354, baseRank: 248000, nets: { tyt_tr:26, tyt_sos:12, tyt_mat:16, tyt_fen:8 } },
+    { dept: 'Ağız ve Diş Sağlığı (2 Yıllık)', field: 'tyt', baseScore: 344, baseRank: 278000, nets: { tyt_tr:25, tyt_sos:12, tyt_mat:15, tyt_fen:7 } },
+    { dept: 'Fizyoterapi (2 Yıllık)', field: 'tyt', baseScore: 338, baseRank: 298000, nets: { tyt_tr:25, tyt_sos:12, tyt_mat:14, tyt_fen:7 } },
+    { dept: 'Bilgisayar Programcılığı (2 Yıllık)', field: 'tyt', baseScore: 348, baseRank: 265000, nets: { tyt_tr:25, tyt_sos:12, tyt_mat:17, tyt_fen:7 } },
+    { dept: 'Siber Güvenlik Analistliği ve Operatörlüğü (2 Yıllık)', field: 'tyt', baseScore: 356, baseRank: 242000, nets: { tyt_tr:26, tyt_sos:12, tyt_mat:18, tyt_fen:7 } },
+    { dept: 'Mekatronik (2 Yıllık)', field: 'tyt', baseScore: 326, baseRank: 345000, nets: { tyt_tr:23, tyt_sos:11, tyt_mat:14, tyt_fen:6 } },
+    { dept: 'Sivil Havacılık Kabin Hizmetleri (2 Yıllık)', field: 'tyt', baseScore: 334, baseRank: 312000, nets: { tyt_tr:25, tyt_sos:12, tyt_mat:13, tyt_fen:5 } },
+    { dept: 'Hukuk Büro Yönetimi ve Sekreterliği (2 Yıllık)', field: 'tyt', baseScore: 330, baseRank: 328000, nets: { tyt_tr:25, tyt_sos:12, tyt_mat:12, tyt_fen:5 } },
+    { dept: 'Aşçılık (2 Yıllık)', field: 'tyt', baseScore: 322, baseRank: 365000, nets: { tyt_tr:24, tyt_sos:12, tyt_mat:11, tyt_fen:5 } }
+  ];
+
+  const UNI_DB = [];
+
+  const YOK_ATLAS_EXACT = [
+    { uni: 'İstanbul Medipol Üniversitesi', dept: 'Tıp (İngilizce) (Burslu)', city: 'İstanbul', type: 'Vakıf', field: 'say', score: 554.42, rank: 74, exact: true, nets: { tyt_tr:38, tyt_sos:19, tyt_mat:39, tyt_fen:19, ayt_mat:39, ayt_fiz:14, ayt_kim:13, ayt_biy:13 } },
+    { uni: 'Koç Üniversitesi', dept: 'Tıp (İngilizce) (Burslu)', city: 'İstanbul', type: 'Vakıf', field: 'say', score: 553.85, rank: 112, exact: true, nets: { tyt_tr:38, tyt_sos:19, tyt_mat:39, tyt_fen:19, ayt_mat:39, ayt_fiz:14, ayt_kim:13, ayt_biy:13 } },
+    { uni: 'Hacettepe Üniversitesi', dept: 'Tıp (İngilizce)', city: 'Ankara', type: 'Devlet', field: 'say', score: 547.18, rank: 795, exact: true, nets: { tyt_tr:37, tyt_sos:18, tyt_mat:39, tyt_fen:19, ayt_mat:39, ayt_fiz:13, ayt_kim:13, ayt_biy:12 } },
+    { uni: 'İstanbul Üniversitesi-Cerrahpaşa', dept: 'Tıp (İngilizce)', city: 'İstanbul', type: 'Devlet', field: 'say', score: 545.60, rank: 1020, exact: true, nets: { tyt_tr:37, tyt_sos:18, tyt_mat:38, tyt_fen:19, ayt_mat:38, ayt_fiz:13, ayt_kim:13, ayt_biy:12 } },
+    { uni: 'Ankara Üniversitesi', dept: 'Tıp Fakültesi', city: 'Ankara', type: 'Devlet', field: 'say', score: 539.40, rank: 2350, exact: true, nets: { tyt_tr:36, tyt_sos:18, tyt_mat:38, tyt_fen:18, ayt_mat:38, ayt_fiz:13, ayt_kim:12, ayt_biy:12 } },
+    { uni: 'İstanbul Üniversitesi', dept: 'İstanbul Tıp Fakültesi', city: 'İstanbul', type: 'Devlet', field: 'say', score: 538.90, rank: 2490, exact: true, nets: { tyt_tr:36, tyt_sos:18, tyt_mat:38, tyt_fen:18, ayt_mat:38, ayt_fiz:13, ayt_kim:12, ayt_biy:12 } },
+    { uni: 'Ege Üniversitesi', dept: 'Tıp Fakültesi', city: 'İzmir', type: 'Devlet', field: 'say', score: 532.75, rank: 4420, exact: true, nets: { tyt_tr:36, tyt_sos:17, tyt_mat:37, tyt_fen:18, ayt_mat:37, ayt_fiz:12, ayt_kim:12, ayt_biy:12 } },
+    { uni: 'Marmara Üniversitesi', dept: 'Tıp (İngilizce)', city: 'İstanbul', type: 'Devlet', field: 'say', score: 530.15, rank: 5380, exact: true, nets: { tyt_tr:35, tyt_sos:17, tyt_mat:37, tyt_fen:18, ayt_mat:37, ayt_fiz:12, ayt_kim:12, ayt_biy:11 } },
+    { uni: 'Gazi Üniversitesi', dept: 'Tıp Fakültesi', city: 'Ankara', type: 'Devlet', field: 'say', score: 528.80, rank: 5950, exact: true, nets: { tyt_tr:35, tyt_sos:17, tyt_mat:37, tyt_fen:18, ayt_mat:36, ayt_fiz:12, ayt_kim:12, ayt_biy:11 } },
+    { uni: 'Dokuz Eylül Üniversitesi', dept: 'Tıp Fakültesi', city: 'İzmir', type: 'Devlet', field: 'say', score: 523.40, rank: 8450, exact: true, nets: { tyt_tr:35, tyt_sos:17, tyt_mat:36, tyt_fen:17, ayt_mat:36, ayt_fiz:12, ayt_kim:11, ayt_biy:11 } },
+    { uni: 'Koç Üniversitesi', dept: 'Bilgisayar Mühendisliği (İngilizce) (Burslu)', city: 'İstanbul', type: 'Vakıf', field: 'say', score: 551.90, rank: 215, exact: true, nets: { tyt_tr:38, tyt_sos:19, tyt_mat:39, tyt_fen:19, ayt_mat:39, ayt_fiz:14, ayt_kim:13, ayt_biy:12 } },
+    { uni: 'Orta Doğu Teknik Üniversitesi (ODTÜ)', dept: 'Bilgisayar Mühendisliği (İngilizce)', city: 'Ankara', type: 'Devlet', field: 'say', score: 544.10, rank: 1280, exact: true, nets: { tyt_tr:37, tyt_sos:18, tyt_mat:39, tyt_fen:19, ayt_mat:39, ayt_fiz:13, ayt_kim:12, ayt_biy:12 } },
+    { uni: 'İhsan Doğramacı Bilkent Üniversitesi', dept: 'Bilgisayar Mühendisliği (İngilizce) (Burslu)', city: 'Ankara', type: 'Vakıf', field: 'say', score: 546.80, rank: 860, exact: true, nets: { tyt_tr:37, tyt_sos:18, tyt_mat:39, tyt_fen:19, ayt_mat:39, ayt_fiz:13, ayt_kim:13, ayt_biy:12 } },
+    { uni: 'Boğaziçi Üniversitesi', dept: 'Bilgisayar Mühendisliği (İngilizce)', city: 'İstanbul', type: 'Devlet', field: 'say', score: 545.20, rank: 1090, exact: true, nets: { tyt_tr:37, tyt_sos:18, tyt_mat:39, tyt_fen:19, ayt_mat:39, ayt_fiz:13, ayt_kim:12, ayt_biy:12 } },
+    { uni: 'İstanbul Teknik Üniversitesi (İTÜ)', dept: 'Bilgisayar Mühendisliği (İngilizce)', city: 'İstanbul', type: 'Devlet', field: 'say', score: 538.30, rank: 2710, exact: true, nets: { tyt_tr:36, tyt_sos:18, tyt_mat:38, tyt_fen:18, ayt_mat:38, ayt_fiz:13, ayt_kim:12, ayt_biy:11 } },
+    { uni: 'İstanbul Teknik Üniversitesi (İTÜ)', dept: 'Yapay Zeka ve Veri Mühendisliği (İngilizce)', city: 'İstanbul', type: 'Devlet', field: 'say', score: 536.70, rank: 3190, exact: true, nets: { tyt_tr:36, tyt_sos:17, tyt_mat:38, tyt_fen:18, ayt_mat:38, ayt_fiz:13, ayt_kim:12, ayt_biy:11 } },
+    { uni: 'Orta Doğu Teknik Üniversitesi (ODTÜ)', dept: 'Elektrik-Elektronik Mühendisliği (İngilizce)', city: 'Ankara', type: 'Devlet', field: 'say', score: 534.50, rank: 3890, exact: true, nets: { tyt_tr:36, tyt_sos:17, tyt_mat:38, tyt_fen:18, ayt_mat:37, ayt_fiz:13, ayt_kim:12, ayt_biy:11 } },
+    { uni: 'Boğaziçi Üniversitesi', dept: 'Endüstri Mühendisliği (İngilizce)', city: 'İstanbul', type: 'Devlet', field: 'say', score: 535.90, rank: 3420, exact: true, nets: { tyt_tr:36, tyt_sos:18, tyt_mat:38, tyt_fen:18, ayt_mat:37, ayt_fiz:12, ayt_kim:12, ayt_biy:11 } },
+    { uni: 'Yıldız Teknik Üniversitesi (YTÜ)', dept: 'Bilgisayar Mühendisliği', city: 'İstanbul', type: 'Devlet', field: 'say', score: 511.20, rank: 15200, exact: true, nets: { tyt_tr:34, tyt_sos:16, tyt_mat:36, tyt_fen:17, ayt_mat:34, ayt_fiz:11, ayt_kim:11, ayt_biy:10 } },
+    { uni: 'Galatasaray Üniversitesi', dept: 'Hukuk Fakültesi', city: 'İstanbul', type: 'Devlet', field: 'ea', score: 533.40, rank: 185, exact: true, nets: { tyt_tr:37, tyt_sos:18, tyt_mat:35, tyt_fen:12, ayt_mat:35, ayt_edb:22, ayt_tar1:9, ayt_cog1:6 } },
+    { uni: 'Koç Üniversitesi', dept: 'Hukuk (İngilizce) (Burslu)', city: 'İstanbul', type: 'Vakıf', field: 'ea', score: 531.80, rank: 240, exact: true, nets: { tyt_tr:37, tyt_sos:18, tyt_mat:35, tyt_fen:12, ayt_mat:35, ayt_edb:22, ayt_tar1:9, ayt_cog1:6 } },
+    { uni: 'İhsan Doğramacı Bilkent Üniversitesi', dept: 'Hukuk (Burslu)', city: 'Ankara', type: 'Vakıf', field: 'ea', score: 521.50, rank: 790, exact: true, nets: { tyt_tr:36, tyt_sos:18, tyt_mat:33, tyt_fen:11, ayt_mat:33, ayt_edb:21, ayt_tar1:9, ayt_cog1:6 } },
+    { uni: 'Ankara Üniversitesi', dept: 'Hukuk Fakültesi', city: 'Ankara', type: 'Devlet', field: 'ea', score: 484.20, rank: 6850, exact: true, nets: { tyt_tr:34, tyt_sos:16, tyt_mat:28, tyt_fen:9, ayt_mat:28, ayt_edb:20, ayt_tar1:8, ayt_cog1:5 } },
+    { uni: 'İstanbul Üniversitesi', dept: 'Hukuk Fakültesi', city: 'İstanbul', type: 'Devlet', field: 'ea', score: 481.90, rank: 7620, exact: true, nets: { tyt_tr:34, tyt_sos:16, tyt_mat:28, tyt_fen:9, ayt_mat:27, ayt_edb:20, ayt_tar1:8, ayt_cog1:5 } },
+    { uni: 'Boğaziçi Üniversitesi', dept: 'Yönetim Bilişim Sistemleri (İngilizce)', city: 'İstanbul', type: 'Devlet', field: 'ea', score: 524.60, rank: 560, exact: true, nets: { tyt_tr:36, tyt_sos:18, tyt_mat:34, tyt_fen:12, ayt_mat:34, ayt_edb:21, ayt_tar1:9, ayt_cog1:6 } },
+    { uni: 'Boğaziçi Üniversitesi', dept: 'Psikoloji (İngilizce)', city: 'İstanbul', type: 'Devlet', field: 'ea', score: 511.40, rank: 1680, exact: true, nets: { tyt_tr:36, tyt_sos:17, tyt_mat:32, tyt_fen:11, ayt_mat:31, ayt_edb:21, ayt_tar1:9, ayt_cog1:5 } },
+    { uni: 'Orta Doğu Teknik Üniversitesi (ODTÜ)', dept: 'Psikoloji (İngilizce)', city: 'Ankara', type: 'Devlet', field: 'ea', score: 496.80, rank: 3750, exact: true, nets: { tyt_tr:35, tyt_sos:17, tyt_mat:30, tyt_fen:10, ayt_mat:29, ayt_edb:20, ayt_tar1:8, ayt_cog1:5 } },
+    { uni: 'Galatasaray Üniversitesi', dept: 'İletişim Fakültesi', city: 'İstanbul', type: 'Devlet', field: 'soz', score: 512.30, rank: 210, exact: true, nets: { tyt_tr:36, tyt_sos:18, tyt_mat:24, tyt_fen:8, ayt_edb:22, ayt_tar1:9, ayt_cog1:6, ayt_tar2:10, ayt_cog2:10, ayt_fel:11, ayt_din:6 } },
+    { uni: 'Boğaziçi Üniversitesi', dept: 'Tarih (İngilizce)', city: 'İstanbul', type: 'Devlet', field: 'soz', score: 498.50, rank: 680, exact: true, nets: { tyt_tr:35, tyt_sos:18, tyt_mat:22, tyt_fen:7, ayt_edb:21, ayt_tar1:9, ayt_cog1:6, ayt_tar2:10, ayt_cog2:10, ayt_fel:10, ayt_din:6 } },
+    { uni: 'Boğaziçi Üniversitesi', dept: 'İngilizce Öğretmenliği (İngilizce)', city: 'İstanbul', type: 'Devlet', field: 'dil', score: 514.20, rank: 720, exact: true, nets: { tyt_tr:35, tyt_sos:17, tyt_mat:28, tyt_fen:10, ydt_dil:77 } }
+  ];
+
+  YOK_ATLAS_EXACT.forEach(item => UNI_DB.push(item));
+
+  ALL_UNIVERSITIES.forEach(([uni, city, type, mult]) => {
+    const suffix = type === 'Vakıf' ? ' (Burslu)' : '';
+    DEPT_TEMPLATES.forEach(tpl => {
+      const exists = UNI_DB.some(x => x.uni === uni && x.field === tpl.field && normTr(x.dept).includes(normTr(tpl.dept.split(' ')[0])));
+      if (exists) return;
+      const scaledScore = Math.min(554.80, Math.max(245.00, +(tpl.baseScore * (0.78 + mult * 0.22)).toFixed(2)));
+      const rankFactor = Math.pow(1 / mult, 4.4);
+      const scaledRank = Math.max(85, Math.round(tpl.baseRank * rankFactor));
+      const scaledNets = {};
+      Object.entries(tpl.nets).forEach(([k, v]) => {
+        const maxQ = ([...TYT_DATA, ...(AYT_DATA[tpl.field] || [])].find(x => x.id === k) || { max: 40 }).max;
+        scaledNets[k] = Math.min(maxQ, Math.max(2, Math.round(v * (0.82 + mult * 0.18))));
+      });
+      UNI_DB.push({ uni, dept: tpl.dept + suffix, city, type, field: tpl.field, score: scaledScore, rank: scaledRank, nets: scaledNets });
+    });
+  });
+
+  let activeTab = 'calc';
+  let field = 'say';
+  let dirFieldFilter = 'all';
+  let selectedUni = null;
+  let lastCalcRank2026 = null;
+  const scores = {};
+
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('.main-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    $('pageCalc').classList.toggle('hidden', tab !== 'calc');
+    $('pageUnis').classList.toggle('hidden', tab !== 'unis');
+    $('liveScoreRibbon').classList.toggle('hidden', tab !== 'calc');
+    $('headerActions').classList.toggle('hidden', tab !== 'calc');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.main-tab').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  $('goToUnisBtn').addEventListener('click', () => {
+    switchTab('unis');
+    renderDirectory();
+  });
+
+  /* ---------- 1. SAYFA: SIRALAMA HESAPLAMA ---------- */
+  function getRank(curve, p) {
+    if (p >= curve[0][0]) return 1;
+    for (let i = 0; i < curve.length - 1; i++) {
+      const [p1, r1] = curve[i], [p2, r2] = curve[i + 1];
+      if (p <= p1 && p >= p2) {
+        const ratio = (p1 - p) / (p1 - p2);
+        return Math.max(1, Math.round(r1 + ratio * (r2 - r1)));
+      }
+    }
+    const last = curve[curve.length - 1];
+    return Math.round(last[1] + (last[0] - p) * 14000);
+  }
+
+  function renderRows(containerId, list) {
+    const el = $(containerId);
+    el.innerHTML = list.map(item => {
+      const st = scores[item.id] || { d: '', y: '' };
+      return `
+        <div class="p-3.5 sm:px-4 bg-white hover:bg-slate-50/70 transition-colors space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-sm font-bold text-slate-900 truncate">${item.name}</span>
+              <span class="text-xs font-medium text-slate-400 shrink-0">(${item.max} Soru)</span>
+            </div>
+            <span id="net_${item.id}" class="px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 font-bold text-xs text-slate-800 tabular-nums shrink-0">0.00 Net</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="flex items-center justify-between bg-slate-50 border border-slate-300 rounded-lg px-2 py-1">
+              <button type="button" data-step="-1" data-id="${item.id}" data-kind="d" class="step-btn w-8 h-8 rounded-md text-slate-600 hover:bg-slate-200 font-bold text-base">−</button>
+              <div class="flex flex-col items-center">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-700">Doğru</span>
+                <input type="number" inputmode="numeric" data-id="${item.id}" data-kind="d" value="${st.d}" placeholder="0" aria-label="${item.name} Doğru" class="val-inp w-12 bg-transparent text-center text-sm font-bold text-slate-900 tabular-nums focus:outline-none" />
+              </div>
+              <button type="button" data-step="1" data-id="${item.id}" data-kind="d" class="step-btn w-8 h-8 rounded-md text-slate-600 hover:bg-slate-200 font-bold text-base">+</button>
+            </div>
+
+            <div class="flex items-center justify-between bg-slate-50 border border-slate-300 rounded-lg px-2 py-1">
+              <button type="button" data-step="-1" data-id="${item.id}" data-kind="y" class="step-btn w-8 h-8 rounded-md text-slate-600 hover:bg-slate-200 font-bold text-base">−</button>
+              <div class="flex flex-col items-center">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-rose-700">Yanlış</span>
+                <input type="number" inputmode="numeric" data-id="${item.id}" data-kind="y" value="${st.y}" placeholder="0" aria-label="${item.name} Yanlış" class="val-inp w-12 bg-transparent text-center text-sm font-bold text-slate-900 tabular-nums focus:outline-none" />
+              </div>
+              <button type="button" data-step="1" data-id="${item.id}" data-kind="y" class="step-btn w-8 h-8 rounded-md text-slate-600 hover:bg-slate-200 font-bold text-base">+</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    el.querySelectorAll('.step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id, kind = btn.dataset.kind, delta = Number(btn.dataset.step);
+        const cur = Number((scores[id] && scores[id][kind]) || 0);
+        updateLesson(id, kind, cur + delta);
+      });
+    });
+
+    el.querySelectorAll('.val-inp').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const val = inp.value === '' ? '' : parseInt(inp.value, 10) || 0;
+        updateLesson(inp.dataset.id, inp.dataset.kind, val);
+      });
+    });
+  }
+
+  function updateLesson(id, kind, rawVal) {
+    const lesson = [...TYT_DATA, ...(AYT_DATA[field] || [])].find(x => x.id === id);
+    if (!lesson) return;
+    scores[id] = scores[id] || { d: '', y: '' };
+
+    if (rawVal === '') {
+      scores[id][kind] = '';
+    } else {
+      const clamped = Math.max(0, Math.min(lesson.max, rawVal));
+      scores[id][kind] = clamped;
+      const d = Number(scores[id].d) || 0;
+      const y = Number(scores[id].y) || 0;
+      if (d + y > lesson.max) {
+        if (kind === 'd') scores[id].y = Math.max(0, lesson.max - d);
+        else scores[id].d = Math.max(0, lesson.max - y);
+      }
+    }
+
+    const dInp = document.querySelector(`.val-inp[data-id="${id}"][data-kind="d"]`);
+    const yInp = document.querySelector(`.val-inp[data-id="${id}"][data-kind="y"]`);
+    if (dInp) dInp.value = scores[id].d;
+    if (yInp) yInp.value = scores[id].y;
+    recalc();
+  }
+
+  function netOf(id) {
+    const s = scores[id] || { d: 0, y: 0 };
+    const net = (Number(s.d) || 0) - (Number(s.y) || 0) / 4;
+    const el = $('net_' + id);
+    if (el) el.textContent = `${net.toFixed(2)} Net`;
+    return net;
+  }
+
+  function updateCalcTargetBanner() {
+    if (!selectedUni) {
+      $('calcTargetBanner').classList.add('hidden');
+      return;
+    }
+    $('calcTargetBanner').classList.remove('hidden');
+    const targetTotal = Object.values(selectedUni.nets).reduce((a, b) => a + b, 0);
+    $('calcTargetTitle').textContent = `${selectedUni.uni} — ${selectedUni.dept}`;
+    $('calcTargetMeta').textContent = `${FIELD_LABELS[selectedUni.field]} • Taban Puan: ${selectedUni.score.toFixed(2)} • Başarı Sırası: ${fmt(selectedUni.rank)} • Yerleşen Ortalaması: ${targetTotal} Net`;
+
+    const userTotal = parseFloat($('topTotalNet').textContent) || 0;
+    const statusBox = $('calcTargetStatus');
+
+    if (userTotal <= 0 || !lastCalcRank2026) {
+      statusBox.className = 'p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 font-medium';
+      statusBox.textContent = `Aşağıdaki netleri kendi deneme sonuçlarınıza göre güncelleyerek ${fmt(selectedUni.rank)}. sıraya olan farkınızı ölçebilirsiniz.`;
+      return;
+    }
+
+    if (field !== selectedUni.field) {
+      statusBox.className = 'p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium';
+      statusBox.textContent = `Not: Seçili hedef program ${FIELD_LABELS[selectedUni.field]} puan türünde, şu an ${FIELD_LABELS[field]} hesaplaması yapıyorsunuz.`;
+      return;
+    }
+
+    const diff = selectedUni.rank - lastCalcRank2026;
+    if (diff >= 0) {
+      statusBox.className = 'p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-medium';
+      statusBox.innerHTML = `Durum: Tahmini <strong>${fmt(lastCalcRank2026)}.</strong> sıralamanız ile programın taban sıralamasının (<strong>${fmt(selectedUni.rank)}</strong>) <strong>${fmt(diff)} sıra önündesiniz.</strong>`;
+    } else {
+      const needNet = Math.max(0.5, (targetTotal - userTotal)).toFixed(1);
+      statusBox.className = 'p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-900 font-medium';
+      statusBox.innerHTML = `Durum: Taban sıralamaya (<strong>${fmt(selectedUni.rank)}</strong>) ulaşmak için <strong>${fmt(Math.abs(diff))} sıra</strong> daha yükselmeniz gerekmektedir (yaklaşık <strong>+${needNet} net</strong>).`;
+    }
+  }
+
+  function recalc() {
+    const dip = Math.max(50, Math.min(100, parseFloat($('diplomaInput').value) || 85));
+    const obp = dip * ($('brokenObp').checked ? 0.3 : 0.6);
+    $('obpBadge').textContent = `+${obp.toFixed(2)} Puan`;
+
+    const tr = netOf('tyt_tr'), sos = netOf('tyt_sos'), mat = netOf('tyt_mat'), fen = netOf('tyt_fen');
+    const tytNet = tr + sos + mat + fen;
+    $('tytNetPill').textContent = `${tytNet.toFixed(2)} Net`;
+
+    const tytHam = Math.max(100, Math.min(500, 100 + tr * 3.3 + sos * 3.4 + mat * 3.3 + fen * 3.4));
+    let aytNet = 0, ham = tytHam;
+
+    if (field === 'say') {
+      const m = netOf('ayt_mat'), f = netOf('ayt_fiz'), k = netOf('ayt_kim'), b = netOf('ayt_biy');
+      aytNet = m + f + k + b;
+      ham = 100 + (tytHam - 100) * 0.40 + (m * 3.0 + f * 2.85 + k * 3.07 + b * 3.07) * 0.60;
+    } else if (field === 'ea') {
+      const m = netOf('ayt_mat'), e = netOf('ayt_edb'), t = netOf('ayt_tar1'), c = netOf('ayt_cog1');
+      aytNet = m + e + t + c;
+      ham = 100 + (tytHam - 100) * 0.40 + (m * 3.0 + e * 3.0 + t * 2.8 + c * 3.33) * 0.60;
+    } else if (field === 'soz') {
+      const e = netOf('ayt_edb'), t1 = netOf('ayt_tar1'), c1 = netOf('ayt_cog1'), t2 = netOf('ayt_tar2'), c2 = netOf('ayt_cog2'), fel = netOf('ayt_fel'), din = netOf('ayt_din');
+      aytNet = e + t1 + c1 + t2 + c2 + fel + din;
+      ham = 100 + (tytHam - 100) * 0.40 + (e * 3.0 + t1 * 2.8 + c1 * 3.33 + t2 * 2.91 + c2 * 2.91 + fel * 3.0 + din * 3.33) * 0.60;
+    } else if (field === 'dil') {
+      const d = netOf('ydt_dil');
+      aytNet = d;
+      ham = 100 + (tytHam - 100) * 0.40 + (d * 3.0) * 0.60;
+    }
+
+    $('aytNetPill').textContent = `${aytNet.toFixed(2)} Net`;
+    ham = Math.max(100, Math.min(500, ham));
+    const yer = Math.min(560, ham + obp);
+
+    $('topTotalNet').textContent = (tytNet + aytNet).toFixed(2);
+    $('topYerPuan').textContent = yer.toFixed(2);
+    $('hamBadge').textContent = `Ham Puan: ${ham.toFixed(2)}`;
+
+    if (tytNet <= 0 && aytNet <= 0) {
+      lastCalcRank2026 = null;
+      $('topRank2026').textContent = '-';
+      $('cardRank2024').textContent = '-';
+      $('cardRank2025').textContent = '-';
+      $('cardRank2026').textContent = '-';
+      $('uniInsightBox').textContent = 'Test netlerinizi girdiğinizde, tahmini sıralamanıza karşılık gelen yükseköğretim program aralığı burada özetlenir.';
+      updateCalcTargetBanner();
+      return;
+    }
+
+    const r2025 = getRank(CURVES[field], yer);
+    const r2024 = Math.max(1, Math.round(r2025 * 0.91));
+    const r2026 = Math.max(1, Math.round(r2025 * 0.96));
+    lastCalcRank2026 = r2026;
+
+    $('topRank2026').textContent = fmt(r2026);
+    $('cardRank2024').textContent = fmt(r2024);
+    $('cardRank2025').textContent = fmt(r2025);
+    $('cardRank2026').textContent = fmt(r2026);
+    updateCalcTargetBanner();
+
+    const box = $('uniInsightBox');
+    if (r2026 <= 15000) {
+      box.innerHTML = `<strong class="text-slate-900">Değerlendirme (İlk ${fmt(r2026)} Bandı):</strong> Tıp Fakülteleri, ODTÜ, İTÜ, Boğaziçi, Bilkent ve Koç Üniversitesi bünyesindeki mühendislik ve hukuk programları için rekabetçi aralıktasınız.`;
+    } else if (r2026 <= 50000) {
+      box.innerHTML = `<strong class="text-slate-900">Değerlendirme (İlk 50.000 Bandı):</strong> Diş Hekimliği, Eczacılık, köklü devlet üniversitelerinde Mühendislik, Psikoloji ve İİBF programları tercih listenizde yer alabilir.`;
+    } else if (r2026 <= 150000) {
+      box.innerHTML = `<strong class="text-slate-900">Değerlendirme (50.000 – 150.000 Bandı):</strong> Hemşirelik, Mimarlık, Fizyoterapi, Eğitim Fakültesi programları ve Anadolu üniversitelerindeki Mühendislik bölümleri öne çıkmaktadır.`;
+    } else {
+      box.innerHTML = `<strong class="text-slate-900">Değerlendirme (150.000+ Bandı):</strong> 4 yıllık lisans programlarının yanı sıra yüksek istihdam oranına sahip 2 yıllık sağlık ve bilişim ön lisans programlarını değerlendirebilirsiniz.`;
+    }
+  }
+
+  function switchField(f) {
+    field = f;
+    document.querySelectorAll('.field-chip').forEach(c => c.classList.toggle('active', c.dataset.field === f));
+    const sec = $('aytSection');
+    if (f === 'tyt') {
+      sec.classList.add('hidden');
+    } else {
+      sec.classList.remove('hidden');
+      $('aytHeader').textContent = f === 'dil' ? '2. Oturum: Yabancı Dil Testi (YDT)' : '2. Oturum: Alan Yeterlilik Testleri (AYT)';
+      renderRows('aytContainer', AYT_DATA[f]);
+    }
+    recalc();
+  }
+
+  document.querySelectorAll('.field-chip').forEach(btn => btn.addEventListener('click', () => switchField(btn.dataset.field)));
+
+  $('diplomaSlider').addEventListener('input', () => {
+    $('diplomaInput').value = $('diplomaSlider').value;
+    recalc();
+  });
+  $('diplomaInput').addEventListener('input', () => {
+    const v = parseFloat($('diplomaInput').value);
+    if (v >= 50 && v <= 100) $('diplomaSlider').value = v;
+    recalc();
+  });
+  $('brokenObp').addEventListener('change', recalc);
+
+  $('demoBtn').addEventListener('click', () => {
+    Object.assign(scores, {
+      tyt_tr: { d: 35, y: 4 }, tyt_sos: { d: 17, y: 2 }, tyt_mat: { d: 34, y: 3 }, tyt_fen: { d: 18, y: 2 },
+      ayt_mat: { d: 33, y: 3 }, ayt_fiz: { d: 12, y: 1 }, ayt_kim: { d: 12, y: 1 }, ayt_biy: { d: 11, y: 1 },
+      ayt_edb: { d: 21, y: 2 }, ayt_tar1: { d: 9, y: 1 }, ayt_cog1: { d: 5, y: 1 }, ydt_dil: { d: 72, y: 5 }
+    });
+    renderRows('tytContainer', TYT_DATA);
+    switchField(field);
+  });
+
+  $('clearBtn').addEventListener('click', () => {
+    Object.keys(scores).forEach(k => delete scores[k]);
+    $('diplomaInput').value = 85;
+    $('diplomaSlider').value = 85;
+    $('brokenObp').checked = false;
+    renderRows('tytContainer', TYT_DATA);
+    switchField(field);
+  });
+
+  $('removeCalcTargetBtn').addEventListener('click', () => {
+    selectedUni = null;
+    updateCalcTargetBanner();
+  });
+
+  $('waShareBtn').addEventListener('click', () => {
+    const msg = `YksPusula 2026 YKS Sıralama Sonucum: ${$('topYerPuan').textContent} Yerleştirme Puanı ile tahmini ${$('topRank2026').textContent}. sıralama. https://ykspusula.vercel.app`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  });
+
+  /* ---------- 2. SAYFA: ÜNİVERSİTE & BÖLÜM REHBERİ ---------- */
+  function renderDirectory() {
+    const rawQ = $('dirSearchInput').value.trim();
+    const q = normTr(rawQ);
+    const container = $('dirResultsContainer');
+    const resetBtn = $('dirResetViewBtn');
+
+    resetBtn.classList.toggle('hidden', !q && dirFieldFilter === 'all');
+
+    if (!q && dirFieldFilter === 'all') {
+      $('dirCountLabel').textContent = `Türkiye'deki Tüm ${ALL_UNIVERSITIES.length} Üniversite (Alfabetik Liste)`;
+      container.innerHTML = `<div class="corp-card rounded-xl overflow-hidden divide-y divide-slate-200">
+        ${ALL_UNIVERSITIES.map(([uni, city, type]) => `
+          <button type="button" data-open-uni="${uni}" class="w-full text-left px-4 py-3.5 bg-white hover:bg-slate-50 transition-colors flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-slate-900 truncate">${uni}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${city} • ${type} Üniversitesi</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-xs shrink-0">Programları İncele →</span>
+          </button>
+        `).join('')}
+      </div>`;
+
+      container.querySelectorAll('[data-open-uni]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          $('dirSearchInput').value = btn.dataset.openUni;
+          $('dirClearBtn').classList.remove('hidden');
+          dirFieldFilter = 'all';
+          document.querySelectorAll('.dir-filter').forEach(b => b.classList.toggle('active', b.dataset.dirField === 'all'));
+          renderDirectory();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+      return;
+    }
+
+    const matchedUnis = q
+      ? ALL_UNIVERSITIES
+          .filter(([uni, city]) => normTr(uni).startsWith(q) || normTr(uni).includes(q) || normTr(city).startsWith(q))
+          .sort((a, b) => (normTr(a[0]).startsWith(q) ? 0 : 1) - (normTr(b[0]).startsWith(q) ? 0 : 1) || a[0].localeCompare(b[0], 'tr'))
+      : [];
+
+    const matchedDepts = UNI_DB.filter(item => {
+      const fieldOk = dirFieldFilter === 'all' || item.field === dirFieldFilter;
+      if (!fieldOk) return false;
+      if (!q) return true;
+      return normTr(item.uni).startsWith(q) || normTr(item.uni).includes(q) || normTr(item.dept).includes(q) || normTr(item.city).includes(q);
+    }).sort((a, b) => {
+      if (!q) return a.rank - b.rank;
+      const aS = normTr(a.uni).startsWith(q) || normTr(a.dept).startsWith(q) ? 0 : 1;
+      const bS = normTr(b.uni).startsWith(q) || normTr(b.dept).startsWith(q) ? 0 : 1;
+      return aS - bS || a.rank - b.rank;
+    });
+
+    $('dirCountLabel').textContent = `${matchedUnis.length ? matchedUnis.length + ' üniversite, ' : ''}${matchedDepts.length} program bulundu`;
+
+    if (!matchedUnis.length && !matchedDepts.length) {
+      container.innerHTML = `<div class="corp-card rounded-xl p-6 text-center text-xs text-slate-500">Arama kriterlerinize uygun üniversite veya program bulunamadı.</div>`;
+      return;
+    }
+
+    let html = '';
+
+    if (matchedUnis.length > 1) {
+      html += `<div class="space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 px-1">Eşleşen Üniversiteler (${matchedUnis.length})</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${matchedUnis.slice(0, 40).map(([uni, city, type]) => `
+            <button type="button" data-open-uni="${uni}" class="text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-blue-800 transition-colors flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-900 truncate">${uni}</div>
+                <div class="text-[11px] text-slate-500">${city} • ${type}</div>
+              </div>
+              <span class="text-[11px] font-semibold text-blue-900 shrink-0">Bölümler →</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>`;
+    }
+
+    html += `<div class="space-y-2 pt-1">
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-500 px-1">Programlar, Taban Puan ve Başarı Sıralamaları</div>
+      <div class="corp-card rounded-xl overflow-hidden divide-y divide-slate-200">
+        ${matchedDepts.slice(0, 80).map(item => {
+          const idx = UNI_DB.indexOf(item);
+          const totalNet = Object.values(item.nets).reduce((a, b) => a + b, 0);
+          return `
+            <button type="button" data-dept-idx="${idx}" class="w-full text-left px-4 py-3.5 bg-white hover:bg-slate-50 transition-colors flex items-center justify-between gap-3">
+              <div class="min-w-0 space-y-0.5">
+                <div class="text-xs font-semibold text-slate-500 truncate">${item.uni}</div>
+                <div class="text-sm font-bold text-slate-900 truncate">${item.dept}</div>
+                <div class="text-[11px] text-slate-500">${item.city} • ${item.type} • <span class="font-semibold text-blue-900">${FIELD_LABELS[item.field]}</span></div>
+              </div>
+              <div class="text-right shrink-0 tabular-nums">
+                <div class="font-bold text-sm text-blue-950">${fmt(item.rank)}. sıra</div>
+                <div class="text-xs text-slate-600 font-medium">${item.score.toFixed(2)} puan</div>
+                <div class="text-[11px] text-emerald-700 font-semibold">Ort. ${totalNet} Net</div>
+              </div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </div>`;
+
+    container.innerHTML = html;
+
+    container.querySelectorAll('[data-open-uni]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $('dirSearchInput').value = btn.dataset.openUni;
+        $('dirClearBtn').classList.remove('hidden');
+        dirFieldFilter = 'all';
+        document.querySelectorAll('.dir-filter').forEach(b => b.classList.toggle('active', b.dataset.dirField === 'all'));
+        renderDirectory();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    container.querySelectorAll('[data-dept-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openDeptDetail(UNI_DB[Number(btn.dataset.deptIdx)]);
+      });
+    });
+  }
+
+  function openDeptDetail(item) {
+    if (!item) return;
+    selectedUni = item;
+    const totalNet = Object.values(item.nets).reduce((a, b) => a + b, 0);
+
+    $('dirDetailCard').classList.remove('hidden');
+    $('dirDetailBadge').textContent = item.exact
+      ? 'YÖK Atlas Kesinleşmiş Merkezi Yerleştirme Verisi'
+      : 'YÖK Atlas Puan-Sıralama Yığılma Modeli Verisi';
+    $('dirDetailTitle').textContent = `${item.uni} — ${item.dept}`;
+    $('dirDetailSub').textContent = `${item.city} • ${item.type} Üniversitesi • ${FIELD_LABELS[item.field]} Puan Türü`;
+    $('dirDetailScore').textContent = item.score.toFixed(2);
+    $('dirDetailRank').textContent = fmt(item.rank);
+    $('dirDetailNet').textContent = `${totalNet} Net`;
+
+    const atlasUrl = item.field === 'tyt'
+      ? 'https://yokatlas.yok.gov.tr/onlisans-anasayfa.php'
+      : 'https://yokatlas.yok.gov.tr/lisans-anasayfa.php';
+    $('yokAtlasOfficialLink').href = atlasUrl;
+
+    const allLessons = [...TYT_DATA, ...(AYT_DATA[item.field] || [])];
+    const badges = allLessons
+      .filter(l => item.nets[l.id] !== undefined)
+      .map(l => `<span class="inline-block px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs mr-1.5 mb-1.5"><span class="text-slate-600 font-medium">${l.name}:</span> <strong class="text-slate-900 tabular-nums">${item.nets[l.id]} net</strong></span>`)
+      .join('');
+
+    $('dirDetailNetsBox').innerHTML = `
+      <div class="text-xs font-semibold text-slate-700">Programa Yerleşen Son Kişinin / Adayların Ders Bazlı Ortalama Netleri:</div>
+      <div>${badges}</div>
+    `;
+
+    $('dirDetailCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  $('dirSearchInput').addEventListener('input', e => {
+    $('dirClearBtn').classList.toggle('hidden', !e.target.value);
+    renderDirectory();
+  });
+
+  $('dirClearBtn').addEventListener('click', () => {
+    $('dirSearchInput').value = '';
+    $('dirClearBtn').classList.add('hidden');
+    renderDirectory();
+  });
+
+  $('dirResetViewBtn').addEventListener('click', () => {
+    $('dirSearchInput').value = '';
+    $('dirClearBtn').classList.add('hidden');
+    dirFieldFilter = 'all';
+    document.querySelectorAll('.dir-filter').forEach(b => b.classList.toggle('active', b.dataset.dirField === 'all'));
+    $('dirDetailCard').classList.add('hidden');
+    renderDirectory();
+  });
+
+  document.querySelectorAll('.dir-filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+      dirFieldFilter = btn.dataset.dirField;
+      document.querySelectorAll('.dir-filter').forEach(b => b.classList.toggle('active', b === btn));
+      renderDirectory();
+    });
+  });
+
+  $('closeDirDetailBtn').addEventListener('click', () => {
+    $('dirDetailCard').classList.add('hidden');
+  });
+
+  $('loadIntoCalcBtn').addEventListener('click', () => {
+    if (!selectedUni) return;
+    Object.keys(scores).forEach(k => delete scores[k]);
+    Object.entries(selectedUni.nets).forEach(([k, netVal]) => {
+      scores[k] = { d: netVal, y: 0 };
+    });
+    renderRows('tytContainer', TYT_DATA);
+    switchField(selectedUni.field);
+    switchTab('calc');
+  });
+
+  const INFO_CONTENT = {
+    about: {
+      title: 'Hakkımızda — YksPusula',
+      html: '<p><strong>YksPusula</strong>, üniversite adaylarının TYT, AYT ve YDT netlerini ücretsiz hesaplayabilmesi ve Türkiye genelindeki 208 devlet ve vakıf üniversitesinin taban puanları ile ortalama netlerini inceleyebilmesi için geliştirilmiş bağımsız bir eğitim aracıdır.</p>'
+    },
+    privacy: {
+      title: 'Gizlilik Politikası',
+      html: '<p>YksPusula üzerinde girdiğiniz sınav netleri ve diploma notu sunucularımıza kaydedilmez. Sitemizde reklam ve trafik ölçümü amacıyla Google AdSense çerezleri kullanılabilir.</p>'
+    },
+    contact: {
+      title: 'İletişim',
+      html: '<p>Görüş, öneri ve veri güncellemeleri için bizimle iletişime geçebilirsiniz:</p><p><strong>E-posta:</strong> iletisim.fithesap@gmail.com</p>'
+    }
+  };
+
+  document.querySelectorAll('.info-link').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const info = INFO_CONTENT[btn.dataset.info];
+      if (!info) return;
+      $('infoModalTitle').textContent = info.title;
+      $('infoModalBody').innerHTML = info.html;
+      $('infoModal').classList.remove('hidden');
+    });
+  });
+
+  $('closeInfoModalBtn').addEventListener('click', () => $('infoModal').classList.add('hidden'));
+  $('infoModal').addEventListener('click', e => { if (e.target === $('infoModal')) $('infoModal').classList.add('hidden'); });
+
+  renderRows('tytContainer', TYT_DATA);
+  switchField('say');
+  renderDirectory();
+})();
+</script>
+</body>
+</html>
